@@ -427,24 +427,3 @@ assessment-related sessions from both tools have been included.
 Credential and personal-information redaction is permitted by the
 assessment; preserve the original export format and do not summarize
 conversations.
-
-## Final Assessment Submission Checklist
-
-Before submitting, verify that:
-
--   [ ] The public GitHub repository contains the final committed
-    version.
--   [ ] The Vercel frontend and Render backend are accessible.
--   [ ] The production registration, login, event discovery, booking,
-    and cancellation journey works in a browser.
--   [ ] `docs/screenshots/` contains screenshots of the actual
-    application.
--   [ ] `docs/test-report.md` matches the latest test run and its date.
--   [ ] The `My AI Usage` section accurately identifies every AI tool
-    used.
--   [ ] `prompts/` contains the complete, unedited exports for every AI
-    tool used, with only permitted sensitive-information redactions.
--   [ ] No `.env` files, passwords, JWT secrets, or access tokens are
-    committed.
--   [ ] AI co-author trailers are handled truthfully in accordance with
-    the assessment instructions.
