@@ -47,6 +47,15 @@ interface RequestOptions {
   token?: string | null;
 }
 
+export function buildApiUrl(path: string, baseUrl?: string): string {
+  const normalizedBase = baseUrl?.trim().replace(/\/+$/, '');
+  if (!normalizedBase) {
+    return path;
+  }
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  return `${normalizedBase}${normalizedPath}`;
+}
+
 export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const headers: Record<string, string> = {
     Accept: 'application/json',
@@ -61,7 +70,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(path, {
+  const response = await fetch(buildApiUrl(path, import.meta.env.VITE_API_BASE_URL), {
     method: options.method ?? 'GET',
     headers,
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
