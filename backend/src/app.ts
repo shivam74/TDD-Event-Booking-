@@ -27,6 +27,13 @@ export interface AppDependencies {
   maxTicketsPerBooking?: number;
 }
 
+export function parseCorsOrigins(corsOrigin: string): string[] {
+  return corsOrigin
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+}
+
 /**
  * Builds the Express application without binding to a network port so tests can mount it directly.
  */
@@ -41,7 +48,7 @@ export function createApp({
   const app = express();
 
   app.use(helmet());
-  app.use(cors({ origin: corsOrigin }));
+  app.use(cors({ origin: parseCorsOrigins(corsOrigin) }));
   app.use(express.json({ limit: '1mb' }));
 
   const authenticate = createAuthenticateMiddleware({

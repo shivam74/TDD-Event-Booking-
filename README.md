@@ -149,7 +149,7 @@ Templates are provided in [backend/.env.example](./backend/.env.example) and [ba
 | `JWT_SECRET` | **Yes** | — | Signing secret (minimum 32 characters) |
 | `JWT_EXPIRES_IN` | No | `1h` | JWT expiration duration (`15m`, `1h`, `7d`, etc.) |
 | `BCRYPT_SALT_ROUNDS` | No | `12` | Cost factor (`4` recommended in `.env.test`) |
-| `CORS_ORIGIN` | No | `http://localhost:5173` | Allowed frontend origin |
+| `CORS_ORIGIN` | No | `http://localhost:5173` | Allowed frontend origin(s), comma-separated |
 | `MAX_TICKETS_PER_BOOKING` | No | `10` | Per-request booking cap |
 | `SEED_ADMIN_NAME` / `EMAIL` / `PASSWORD` | Seed only | — | Used exclusively by `prisma/seed.ts` |
 
@@ -187,7 +187,7 @@ npm install
 npm run dev
 ```
 
-`VITE_API_BASE_URL` in [frontend/.env.example](./frontend/.env.example) is optional: leave it empty to use the Vite `/api` proxy (local) or Nginx `/api` proxy (Docker), or set it to your deployed backend origin (for example `https://api.example.com`) when hosting the frontend separately.
+`VITE_API_URL` in [frontend/.env.example](./frontend/.env.example) is optional: leave it empty locally to use the Vite `/api` proxy (or Nginx `/api` proxy in Docker), or set it in Vercel to your Render backend origin without `/api` (for example `https://tdd-event-booking.onrender.com`).
 
 ### Docker Compose
 

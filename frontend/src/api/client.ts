@@ -47,12 +47,27 @@ interface RequestOptions {
   token?: string | null;
 }
 
+export function resolveApiBaseUrl(env: {
+  VITE_API_URL?: string | undefined;
+  VITE_API_BASE_URL?: string | undefined;
+}): string | undefined {
+  const primary = env.VITE_API_URL?.trim();
+  if (primary) {
+    return primary;
+  }
+  const fallback = env.VITE_API_BASE_URL?.trim();
+  return fallback || undefined;
+}
+
 export function buildApiUrl(path: string, baseUrl?: string): string {
-  const normalizedBase = baseUrl?.trim().replace(/\/+$/, '');
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  let normalizedBase = baseUrl?.trim().replace(/\/+$/, '');
   if (!normalizedBase) {
     return path;
   }
-  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  if (normalizedBase.endsWith('/api') && normalizedPath.startsWith('/api/')) {
+    normalizedBase = normalizedBase.slice(0, -'/api'.length);
+  }
   return `${normalizedBase}${normalizedPath}`;
 }
 
@@ -70,7 +85,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(buildApiUrl(path, import.meta.env.VITE_API_BASE_URL), {
+  const response = await fetch(buildApiUrl(path, resolveApiBaseUrl(import.meta.env)), {
     method: options.method ?? 'GET',
     headers,
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
