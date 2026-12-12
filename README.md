@@ -66,7 +66,7 @@ flowchart LR
 │       └── pages/               # Discovery, Details, Login, Register, My Bookings, Admin, Create/Edit Event
 ├── docs/
 │   ├── engineering-design.md    # Architecture, RBAC matrix, ER & sequence diagrams, trade-offs
-│   ├── test-report.md           # Full verification report (92/92 tests passing)
+│   ├── test-report.md           # Full verification report (94/94 tests passing)
 │   ├── ci-cd-proposal.md        # Proposed GitHub Actions CI/CD workflow
 │   └── screenshots/             # Live captured application screenshots
 ├── prompts/                     # AI conversation export guidance
@@ -225,7 +225,7 @@ Full details are recorded in [docs/test-report.md](./docs/test-report.md):
 
 - **Backend (`npm test` against PostgreSQL 18.7 `event_booking_test`):** **14/14 test files passed, 71/71 tests passed** (`34` unit tests across `8` files + `37` real-PostgreSQL integration, concurrency, constraint, and E2E tests across `6` files).
 - **Backend Static Checks (`lint`, `typecheck`, `build`):** **All passed (`0` errors)**.
-- **Frontend (`npm test`):** **8/8 test files passed, 21/21 component & utility tests passed**.
+- **Frontend (`npm test`):** **9/9 test files passed, 23/23 component & utility tests passed**.
 - **Frontend Static Checks (`lint`, `typecheck`, `build`):** **All passed (`0` errors)**.
 
 ---

@@ -2,7 +2,7 @@
 
 **Execution Date:** 2026-12-12  
 **Database Target (Backend Integration/E2E):** Dedicated PostgreSQL 18.7 (`event_booking_test`) with Prisma migrations & `CHECK` constraints applied  
-**Overall Result:** **92 / 92 tests passed** across **22 / 22 test files**, with zero lint, TypeScript, or production build errors.
+**Overall Result:** **94 / 94 tests passed** across **23 / 23 test files**, with zero lint, TypeScript, or production build errors.
 
 ---
 
@@ -14,10 +14,10 @@
 | Backend ESLint | `npm run lint` | **Passed** | `0` errors |
 | Backend TypeScript | `npm run typecheck` | **Passed** | `0` errors |
 | Backend Production Build | `npm run build` | **Passed** | Compiled `dist/` cleanly |
-| Frontend Component & Unit Tests | `npm test` (`vitest run`) | **Passed** | `8/8` files, `21/21` tests (`6.86s`) |
+| Frontend Component & Unit Tests | `npm test` (`vitest run`) | **Passed** | `9/9` files, `23/23` tests (`24.74s`) |
 | Frontend ESLint | `npm run lint` | **Passed** | `0` errors |
 | Frontend TypeScript | `npm run typecheck` | **Passed** | `0` errors |
-| Frontend Production Build | `npm run build` | **Passed** | `dist/index.html`, CSS (`25.25 kB`), JS (`487.22 kB`) |
+| Frontend Production Build | `npm run build` | **Passed** | `dist/index.html`, CSS (`25.25 kB`), JS (`487.40 kB`) |
 
 ---
 
@@ -49,10 +49,11 @@
 
 ---
 
-## 3. Frontend Component & Utility Tests (8 Files, 21 Tests)
+## 3. Frontend Component & Utility Tests (9 Files, 23 Tests)
 
 | Test File | Tests Passed | Coverage Highlights |
 | :--- | :---: | :--- |
+| `src/api/client.test.ts` | 2 | `buildApiUrl` relative proxy path fallback & `VITE_API_BASE_URL` trailing-slash normalization |
 | `src/utils/format.test.ts` | 2 | Currency formatting (`Free`, `$49.99`) and local-timezone date boundary conversion |
 | `src/components/EventForm.test.tsx` | 3 | Create code uppercasing & USD-to-cents conversion, edit-mode `totalSeats` lock & unchanged date handling, `aria-invalid` attributes |
 | `src/pages/LoginPage.test.tsx` | 3 | Form validation, successful login redirect, backend `INVALID_CREDENTIALS` banner |
